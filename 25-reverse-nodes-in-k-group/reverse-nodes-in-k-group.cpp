@@ -10,45 +10,57 @@
  */
 class Solution {
 public:
-    ListNode* Getkth(ListNode* temp,int k){
-        k--;
-        while(temp!=nullptr && k>0){
-            temp=temp->next;
-            k--;
-        }
-        return temp;
-    }
-    ListNode* reverseLinkedList(ListNode* head){
+    void reversed(ListNode* left,int size){
+        ListNode* curr =left;
         ListNode* prev=nullptr;
-        ListNode* curr=head;
-        while(curr!=nullptr){
-            ListNode* nextNode=curr->next;
-            curr->next=prev;
-            prev=curr;
-            curr=nextNode;
+        while(size--){
+            ListNode* next = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = next;
+
         }
-        return prev;
+        return ;
     }
     ListNode* reverseKGroup(ListNode* head, int k) {
-        ListNode* temp=head;
-        ListNode* prevlist=nullptr;
-        while(temp!=nullptr){
-            ListNode* kthNode=Getkth(temp,k);
-            if(kthNode==nullptr){
-                if(prevlist) prevlist->next=temp;
+        if(head==nullptr || head->next==nullptr) return head;
+        ListNode* left = head;
+        ListNode* right;
+        ListNode* prev=nullptr;
+        ListNode* nextlft;
+        ListNode* res =nullptr;
+        while(true){
+            right = left;
+            for(int i=0;i<k-1;i++){
+                if(right!=nullptr){
+                right = right->next;
+                }
+                else break;
+
+            }
+            if(right){
+                nextlft = right->next;
+                reversed(left,k);
+                if(prev){
+                    prev->next = right;
+                    
+                }
+                if(res==nullptr) res =right;
+                prev = left;
+                left = nextlft;
+
+
+                
+            }
+            else{
+                if(prev) prev->next = left;
+                if(res==nullptr) res = left;
                 break;
             }
-            ListNode* nextNode=kthNode->next;
-            kthNode->next=nullptr;
-            reverseLinkedList(temp);
-            if(temp==head) head=kthNode;
-            else{
-                prevlist->next=kthNode;
-            }
-            prevlist=temp;
-            temp=nextNode;
+
+
         }
-        return head;
+        return res;
 
         
     }
