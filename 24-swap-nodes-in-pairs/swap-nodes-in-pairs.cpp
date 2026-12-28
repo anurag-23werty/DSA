@@ -11,12 +11,21 @@
 class Solution {
 public:
     ListNode* swapPairs(ListNode* head) {
-        ListNode* temp=head;
-        while(head!=nullptr && head->next!=nullptr){
-            swap(head->val,head->next->val);
-            head=head->next->next;
+        if(head==nullptr || head->next==nullptr) return head;
+        ListNode* prev = nullptr;
+        ListNode* curr = head;
+        head= head->next;
+        while(curr!=nullptr && curr->next!=nullptr){
+            ListNode* n = curr->next;
+            ListNode* nxt = curr->next->next;
+            n->next= curr;
+            curr->next = nxt;
+            if(prev!=nullptr) prev->next = n;
+            prev= curr;
+            curr = curr->next;
         }
-        return temp;
+        return head;
+        
 
         
     }
